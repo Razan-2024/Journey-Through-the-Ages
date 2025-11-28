@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Heritage Egypt | الصفحة الرئيسية</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(135deg, #0a1f44, #004aad);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    /* زر فتح الشات */
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #004aad, #d4af37);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #00347a, #c49b22);
+    }
+
+    /* صندوق الشات */
+    .chat-container {
+      width: 90%;
+      max-width: 600px;
+      height: 600px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      overflow: hidden;
+      display: none; /* مخفي في البداية */
+      margin-top: 20px;
+      background-color: #fff;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* الرسالة الافتتاحية */
+    .welcome {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #d4af37;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #eee;
+      opacity: 0.8;
+      position: fixed;
+      bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 class="welcome">🌍 أهلاً بك في موقع Heritage Egypt</h1>
+  <p>مرحبًا بك! Explore the wonders of Egypt’s heritage 🇪🇬</p>
+
+  <button onclick="toggleChat()">💬 فتح / إغلاق الشات</button>
+
+  <div class="chat-container" id="chatBox">
+    <iframe id="chatFrame"></iframe>
+  </div>
+
+  <footer>
+    © 2025 Heritage Egypt | بإشراف مدام روزي 🌟
+  </footer>
+
+  <script>
+    const chatFrame = document.getElementById("chatFrame");
+    const chatBox = document.getElementById("chatBox");
+
+    // أول ما يفتح المستخدم الشات، يظهر له اختيار اللغة
+    function toggleChat() {
+      if (chatBox.style.display === "none" || chatBox.style.display === "") {
+        chatBox.style.display = "block";
+
+        // نعرض صفحة اختيار اللغة أول مرة فقط
+        chatFrame.srcdoc = `
+          <style>
+            body { font-family: 'Cairo', sans-serif; text-align:center; margin-top:100px; background:#fefefe; color:#333; }
+            h2 { color:#004aad; }
+            button {
+              margin: 10px;
+              padding: 10px 20px;
+              border:none;
+              border-radius:8px;
+              font-size:16px;
+              cursor:pointer;
+              transition:0.3s;
+            }
+            .ar { background-color:#004aad; color:white; }
+            .en { background-color:#d4af37; color:white; }
+            button:hover { transform:scale(1.05); }
+          </style>
+          <h2>🌍 اختر لغتك | Choose your language</h2>
+          <button class="ar" onclick="parent.loadArabic()">العربية 🇪🇬</button>
+          <button class="en" onclick="parent.loadEnglish()">English 🇬🇧</button>
+        `;
+      } else {
+        chatBox.style.display = "none";
+      }
+    }
+
+    // تحميل شات عربي
+    function loadArabic() {
+      chatFrame.srcdoc = `
+        <style>
+          body { font-family: 'Cairo', sans-serif; background:#f5f5f5; margin:0; padding:20px; color:#333; direction:rtl; }
+          .msg { background:#e6f0ff; padding:10px; border-radius:10px; margin-bottom:10px; width:fit-content; }
+          .bot { background:#004aad; color:white; margin-left:auto; }
+        </style>
+        <div class='msg bot'>👋 أهلاً بك في Heritage Egypt! كيف يمكنني مساعدتك اليوم؟</div>
+        <div class='msg'>1️⃣ معلومات عن الأهرامات</div>
+        <div class='msg'>2️⃣ معابد مصر القديمة</div>
+        <div class='msg'>3️⃣ المساعدة في التخطيط لرحلتك</div>
+      `;
+    }
+
+    // تحميل شات إنجليزي
+    function loadEnglish() {
+      chatFrame.srcdoc = `
+        <style>
+          body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:20px; color:#333; direction:ltr; }
+          .msg { background:#fff2cc; padding:10px; border-radius:10px; margin-bottom:10px; width:fit-content; }
+          .bot { background:#004aad; color:white; margin-right:auto; }
+        </style>
+        <div class='msg bot'>👋 Welcome to Heritage Egypt! How can I assist you today?</div>
+        <div class='msg'>1️⃣ Information about the Pyramids</div>
+        <div class='msg'>2️⃣ Ancient Egyptian Temples</div>
+        <div class='msg'>3️⃣ Trip planning assistance</div>
+      `;
+    }
+  </script>
+</body>
+</html>
